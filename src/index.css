@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* APP Brand Colors - Deep charcoal base with premium accents */
+    --background: 216 40% 6%;  /* #0B0F14 deep charcoal */
+    --foreground: 200 15% 95%; /* #F2F5F7 off-white */
+
+    --card: 216 35% 8%;
+    --card-foreground: 200 15% 95%;
+
+    --popover: 216 40% 10%;
+    --popover-foreground: 200 15% 95%;
+
+    /* Cobalt primary */
+    --primary: 223 100% 58%; /* #295BFF cobalt */
+    --primary-foreground: 200 15% 95%;
+
+    /* Emerald accent */
+    --accent: 166 100% 42%; /* #00D39D emerald */
+    --accent-foreground: 216 40% 6%;
+
+    --secondary: 216 30% 15%;
+    --secondary-foreground: 200 15% 95%;
+
+    --muted: 216 25% 20%;
+    --muted-foreground: 200 10% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 200 15% 95%;
+
+    --border: 216 30% 18%;
+    --input: 216 30% 15%;
+    --ring: 223 100% 58%;
+
+    --radius: 1rem;
+
+    /* Premium gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(223 100% 58%), hsl(166 100% 42%));
+    --gradient-subtle: linear-gradient(180deg, hsl(216 40% 6%), hsl(216 35% 8%));
+    
+    /* Glass effect */
+    --glass-bg: hsla(216, 30%, 15%, 0.4);
+    --glass-border: hsla(166, 100%, 42%, 0.2);
+    
+    /* Neon glow */
+    --neon-glow: 0 0 20px hsla(166, 100%, 42%, 0.3);
+    --neon-glow-strong: 0 0 40px hsla(166, 100%, 42%, 0.5);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  /* Glass card effect */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--neon-glow);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hover scale */
+  .hover-scale {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  /* Neon border animation */
+  .neon-border {
+    position: relative;
+    border: 1px solid var(--glass-border);
+  }
+
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-primary);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .neon-border:hover::before {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
